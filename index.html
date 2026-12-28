@@ -45,7 +45,7 @@ input,textarea{width:100%;font:inherit;font-size:1.1rem;padding:.7rem;border:1px
 .murS .pic{width:190vw}}
 @media(min-aspect-ratio:19/10){.murS .back{display:block!important;filter:blur(24px);transform:scale(1.15)}
 .murS .pic{inset:0 auto;left:50%;translate:-50% 0;width:auto;height:100%;aspect-ratio:1672/941;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}}
-.templeS{opacity:0}.templeS .pic{object-position:50% 40%}
+.templeS{opacity:0}.templeS .pic{object-position:50% 40%}.logoS .pic{transform-origin:50% 85%}
 .fog{position:absolute;left:-40%;right:-40%;bottom:-8%;height:50%;pointer-events:none;background:radial-gradient(ellipse 30% 45% at 25% 70%,#fff8e8aa,transparent),radial-gradient(ellipse 35% 40% at 65% 80%,#fff3dd99,transparent),radial-gradient(ellipse 25% 35% at 90% 65%,#fff8e888,transparent);animation:drift 18s ease-in-out infinite alternate}
 .fog.f2{bottom:4%;opacity:.55;animation-duration:27s;animation-direction:alternate-reverse}
 @keyframes drift{from{transform:translateX(-9%)}to{transform:translateX(9%)}}
@@ -55,7 +55,7 @@ input,textarea{width:100%;font:inherit;font-size:1.1rem;padding:.7rem;border:1px
 .end{position:relative;margin-top:-25vh;height:100vh;height:100dvh;overflow:hidden}
 .end canvas{z-index:2}.music{transition:opacity .6s}body.finale .music{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.journey{height:auto}.stage{position:static;height:auto}.scene{position:relative!important;height:100svh;opacity:1!important}.invite{margin-top:0;padding-top:3rem}.fog,.bloom,.feather,canvas{display:none}*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
-.scene .pic{object-position:50% 35%}.templeS .pic{object-position:50% 40%}
+.scene .pic{object-position:50% 35%}.templeS .pic{object-position:50% 40%}.logoS .pic{transform-origin:50% 85%}
 .card .cap,.card h3,.card p{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.2rem}
 .card .cap,.card h3{font-weight:700}.card h3{color:#7a5410;margin-top:1.1rem}
 .card .name{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(1.35rem,6.6vw,2.9rem);letter-spacing:.03em;margin:1rem 0}
@@ -63,8 +63,8 @@ input,textarea{width:100%;font:inherit;font-size:1.1rem;padding:.7rem;border:1px
 .honour{max-width:600px;margin:0 auto 1.5rem}.family{margin-bottom:2.5rem;color:#6b480b;font-weight:700;font-size:clamp(.8rem,3.9vw,1.35rem)}
 .family p{white-space:nowrap;margin:.9rem 0}.family span{color:var(--gold);margin:0 .15em}
 .mandapam{width:64px;height:64px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linejoin:round}
-@media(max-aspect-ratio:3/5){.templeS .back{display:block!important;filter:blur(24px);transform:scale(1.15)}
-.templeS .pic{inset:auto;top:50%;left:50%;translate:-50% -50%;width:300vw;height:auto;aspect-ratio:1672/941;-webkit-mask:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(transparent,#000 9%,#000 91%,transparent)}}
+@media(max-aspect-ratio:1/1){.templeS .back{display:block!important;filter:blur(24px);transform:scale(1.15)}
+.templeS .pic{inset:auto;top:50%;left:50%;translate:-50% -50%;width:200vw;height:auto;aspect-ratio:1672/941;-webkit-mask:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(transparent,#000 9%,#000 91%,transparent)}}
 .invite .card .cap{font:italic 600 clamp(1.3rem,5.6vw,1.85rem)/1.35 "Playfair Display",Georgia,serif;color:#6d1a24}
 .invite .card p:not(.cap){font:500 clamp(.98rem,4vw,1.12rem)/1.7 Lora,Georgia,serif;font-variant-numeric:lining-nums;color:#3b2614}
 .invite .card h3{font:700 .95rem/1.4 Lora,Georgia,serif;letter-spacing:.08em;color:#805a0e;margin-top:1.5rem}
@@ -75,6 +75,11 @@ input,textarea{width:100%;font:inherit;font-size:1.1rem;padding:.7rem;border:1px
 .venue .mandapam{display:block;margin:0 auto}
 .venue .card h3{margin-top:.25rem}
 .venue .card p:last-child{margin-top:1.8rem}
+.opener{position:fixed;inset:0;z-index:30;width:100%;border:0;border-radius:0;background:#2a140866;display:flex;align-items:flex-end;justify-content:center;padding:0 0 12vh}.opener:hover{transform:none}.opener span{background:#6d1a24;border:1px solid #e8c56a;border-radius:40px;padding:.9rem 1.6rem}
+.scene .pic{inset:0!important;translate:none!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;-webkit-mask:none!important;mask:none!important}
+.scene{background:#fee5ac!important}
+.scene .pic{object-fit:contain!important;object-position:50% 50%!important}
+@media(max-aspect-ratio:7/10){.scene .pic{object-fit:cover!important}.logoS .pic{object-position:50% 20%!important}.templeS .pic{object-position:50% 60%!important}}
 </style></head><body><div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
@@ -87,44 +92,44 @@ function Reveal({children}){const r=useRef();const[on,set]=useState(false);
 useEffect(()=>{const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){set(true);o.disconnect()}},{threshold:.08});o.observe(r.current);return()=>o.disconnect()},[]);
 return h("div",{ref:r,className:"reveal"+(on?" in":"")},children)}
 
-function Particles({n,clear}){const r=useRef();useEffect(()=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+function Particles({n,clear,flower}){const r=useRef();useEffect(()=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 const c=r.current,x=c.getContext("2d"),R=Math.random;let id,see=false;
 const p=Array.from({length:innerWidth<600?n*.6:n},(_,i)=>({x:R(),y:R(),s:i%9?R()*1.7+.7:R()*1.6+2.4,v:R()*.0009+.0003,t:R()*6}));
 const dot=(a,b,d,f)=>{x.fillStyle=f;x.beginPath();x.arc(a,b,d,0,7);x.fill()};
 const draw=()=>{const w=c.width=c.clientWidth,ht=c.height=c.clientHeight;
 p.forEach(q=>{q.y=(q.y+q.v)%1;q.t+=.03;let u=q.x;if(clear&&u>.3&&u<.7&&q.y>.25&&q.y<.75)u=u<.5?u-.2:u+.2;
 const X=u*w+Math.sin(q.t*.5)*10,Y=q.y*ht,o=.55+.4*Math.sin(q.t*2);
+if(flower){const z=q.s*2.4+3;x.save();x.translate(X,Y);x.rotate(q.t*.3);x.shadowColor="rgba(120,60,20,.45)";x.shadowBlur=4;
+if(q.s>1.5){x.fillStyle="#d9466a";x.beginPath();x.moveTo(0,z);x.bezierCurveTo(-z*1.3,0,-z*.7,-z,0,-z*.5);x.bezierCurveTo(z*.7,-z,z*1.3,0,0,z);x.fill()}
+else{x.fillStyle="#fffdf5";for(let j=0;j<5;j++){x.beginPath();x.ellipse(0,-z*.6,z*.34,z*.65,0,0,7);x.fill();x.rotate(1.2566)}dot(0,0,z*.22,"#e8a81f")}
+x.restore();return}
 dot(X,Y,q.s*2.8,`rgba(255,190,40,${o*.22})`);dot(X,Y,q.s*1.1,`rgba(201,142,20,${o})`);dot(X,Y,q.s*.5,`rgba(255,240,180,${o})`);
 if(q.s>2.4){const z=q.s*3.2*o;x.fillStyle=`rgba(255,226,130,${o})`;x.beginPath();x.moveTo(X,Y-z);x.quadraticCurveTo(X,Y,X+z,Y);x.quadraticCurveTo(X,Y,X,Y+z);x.quadraticCurveTo(X,Y,X-z,Y);x.quadraticCurveTo(X,Y,X,Y-z);x.fill()}});
 if(see)id=requestAnimationFrame(draw)};
 const o=new IntersectionObserver(e=>{see=e[0].isIntersecting;cancelAnimationFrame(id);if(see)draw()});o.observe(c);
 return()=>{o.disconnect();cancelAnimationFrame(id)}},[]);return h("canvas",{ref:r,"aria-hidden":true})}
 
-function BackgroundMusicPlayer(){const a=useRef(),stopped=useRef(false);const[playing,setP]=useState(false),[muted,setM]=useState(false);
-const play=()=>a.current.play().catch(()=>{});
+function BackgroundMusicPlayer(){const a=useRef(),stopped=useRef(false);const[playing,setP]=useState(false),[blocked,setB]=useState(false),[muted,setM]=useState(false);
+const play=()=>a.current.play().then(()=>setB(false)).catch(e=>{if(e.name==="NotAllowedError")setB(true)});
 useEffect(()=>{play();const go=e=>{if(!stopped.current&&!e.target.closest(".music")&&a.current.paused)play()};
 const ev=["pointerup","touchend","keydown","click"];ev.forEach(n=>addEventListener(n,go));return()=>ev.forEach(n=>removeEventListener(n,go))},[]);
-return h("div",{className:"music"},h("audio",{ref:a,src:"music.mp3",loop:true,preload:"auto",muted,onPlay:()=>setP(true),onPause:()=>setP(false)}),
-h("button",{onClick:()=>{stopped.current=playing;playing?a.current.pause():play()}},playing?"❚❚ Pause":"♫ Play"),
-h("button",{onClick:()=>setM(!muted),"aria-pressed":muted},muted?"Unmute":"Mute"))}
-
-const Scene=({cls,src,alt,children})=>h("div",{className:"scene "+cls},h("img",{className:"back",src,alt:""}),h("img",{className:"pic",src,alt}),children);
-const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+return h(React.Fragment,null,blocked&&h("button",{className:"opener",onClick:()=>{setB(false);play()}},h("span",null,"♫ Tap to open the invitation")),h("div",{className:"music"},h("audio",{ref:a,src:"song.mp3",loop:true,preload:"auto",muted,onPlay:()=>setP(true),onPause:()=>setP(false)}),
+h("button",{type:"button",onClick:()=>{if(a.current.paused){stopped.current=false;play()}else{stopped.current=true;a.current.pause()}}},playing?"❚❚ Pause":"▶ Play"),
+h("button",{type:"button",onClick:()=>setM(!muted)},muted?"Unmute":"Mute")))}
 function onScrollFrame(fn){let id;const step=()=>{fn();id=requestAnimationFrame(step)};step();return()=>cancelAnimationFrame(id)}
 
 function CinematicJourney(){const root=useRef();
-useEffect(()=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const el=root.current,q=c=>el.querySelector(c),A=q(".logoS"),B=q(".templeS"),g=q(".bloom"),pic=q(".templeS .pic");let cur=0;
+useEffect(()=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const el=root.current,q=c=>el.querySelector(c),A=q(".logoS"),B=q(".templeS"),g=q(".bloom");let cur=0;
 return onScrollFrame(()=>{const r=el.getBoundingClientRect(),to=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));cur+=(to-cur)*.08;
-const a=ease((cur-.06)/.34),pan=ease((cur-.38)/.34),out=ease((cur-.72)/.28);
-A.style.transform=`scale(${1+a*.45})`;A.style.filter=`blur(${a*7}px) brightness(${1+a*.35})`;A.style.opacity=1-ease((a-.45)/.55);
+const a=ease((cur-.06)/.58),out=ease((cur-.72)/.28);
+A.style.transform=`scale(${1+a*.6})`;A.style.filter=`blur(${a*3}px) brightness(${1+a*.35})`;A.style.opacity=1-ease((a-.45)/.55);
 const R=a*150,m=`radial-gradient(circle at 50% 58%,#000 ${R-35}%,transparent ${R}%)`;
 B.style.opacity=Math.min(1,a*2);B.style.webkitMaskImage=B.style.maskImage=a<.99?m:"none";
-B.style.transform=`translateY(${(1-a)*4}%) scale(${1.22-.22*a+out*.12})`;B.style.filter=`brightness(${1-out*.2}) blur(${out*2}px)`;
-const sw=Math.sin(pan*Math.PI*2);pic.style.objectPosition=`${50-48*sw}% 40%`;pic.style.translate=matchMedia("(max-aspect-ratio:3/5)").matches?`calc(-50% + ${100*sw}vw) -50%`:"";
+B.style.transform=`translateY(${(1-a)*4}%) scale(${1.18-.18*a+out*.12})`;B.style.filter=`brightness(${1-out*.2}) blur(${out*2}px)`;
 g.style.opacity=Math.sin(Math.PI*a)*.85})},[]);
 return h("header",{className:"journey",ref:root},h("div",{className:"stage"},
-h(Scene,{cls:"logoS",src:"logo.jpg",alt:"A and R wedding logo, Abarna and Radhakrishnan"},h("div",{className:"fog"}),h("div",{className:"fog f2"}),h(Particles,{n:180,clear:true}),h("a",{className:"cue",href:"#invite","aria-label":"Scroll to the invitation"},h("i",{style:{fontStyle:"normal"}},"↓"))),
-h(Scene,{cls:"templeS",src:"temple-peacock.png",alt:"Temple gopuram with two peacocks"},h(Particles,{n:100})),
+h(Scene,{cls:"logoS",src:"v4.jpg",alt:"A and R wedding logo, Abarna and Radhakrishnan"},h("div",{className:"fog"}),h("div",{className:"fog f2"}),h(Particles,{n:60,clear:true,flower:true}),h("a",{className:"cue",href:"#invite","aria-label":"Scroll to the invitation"},h("i",{style:{fontStyle:"normal"}},"↓"))),
+h(Scene,{cls:"templeS",src:"v2.jpg",alt:"Temple gopuram with two peacocks"},h(Particles,{n:100})),
 h("div",{className:"bloom"})))}
 
 const Heart=()=>h("span",null,"\u2665\uFE0E");
@@ -166,14 +171,14 @@ h("form",{onSubmit:send},h("label",null,"Your Name",h("input",{value:name,maxLen
 h("p",{role:"status"},note),h(GuestWishDisplay,{list})))}
 
 function FlowerShower(){const r=useRef();useEffect(()=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-const c=r.current,x=c.getContext("2d"),img=c.parentNode.querySelector(".pic");let id,last=0,age=0;
+const c=r.current,x=c.getContext("2d"),img=c.parentNode.querySelector(".pic");let id,last=0,age=0,nw,nh;
 const col=["#f5a3bd","#fffdf6","#f8c73c","#ffa95c","#c8323c"],R=Math.random;
 const P=Array.from({length:innerWidth<600?32:55},(_,i)=>({x:R(),y:-.05-R()*1.1,s:i%4?4+R()*5:9+R()*5,v:.035+R()*.03,t:R()*6,c:col[i%5],f:i%9==0}));
 const draw=now=>{const dt=Math.min(.05,(now-last)/1000||0);last=now;age+=dt;
 const W=c.width=c.clientWidth,H=c.height=c.clientHeight;
-const b=img.getBoundingClientRect(),cb=c.getBoundingClientRect(),k=Math.max(img.clientWidth/1672,img.clientHeight/941),pos=getComputedStyle(img).objectPosition.split(" ").map(v=>parseFloat(v)/100),ox=b.left-cb.left+(img.clientWidth-1672*k)*pos[0],oy=b.top-cb.top+(img.clientHeight-941*k)*pos[1];
+const b=img.getBoundingClientRect(),cb=c.getBoundingClientRect(),k=Math[getComputedStyle(img).objectFit=="contain"?"min":"max"](img.clientWidth/(nw=img.naturalWidth||852),img.clientHeight/(nh=img.naturalHeight||1846)),pos=getComputedStyle(img).objectPosition.split(" ").map(v=>parseFloat(v)/100),ox=b.left-cb.left+(img.clientWidth-nw*k)*pos[0],oy=b.top-cb.top+(img.clientHeight-nh*k)*pos[1];
 P.forEach(p=>{p.y+=p.v*dt;p.t+=dt;if(p.y>1.05){p.y=-.05;p.x=R()}
-const px=p.x*W+Math.sin(p.t*.8)*18,py=p.y*H,face=Math.hypot((px-ox-835*k)/(230*k),(py-oy-300*k)/(290*k));
+const px=p.x*W+Math.sin(p.t*.8)*18,py=p.y*H,face=Math.hypot((px-ox-425*k)/(150*k),(py-oy-760*k)/(200*k));
 x.save();x.globalAlpha=Math.min(1,age/3)*.9*Math.min(1,Math.max(0,face-1)*3);x.translate(px,py);x.rotate(p.t*.6);x.scale(1,.55+.45*Math.abs(Math.cos(p.t)));x.fillStyle=p.c;
 const petal=(s)=>{x.beginPath();x.moveTo(0,0);x.bezierCurveTo(-s,-s*.5,-s*.7,-s*1.7,0,-s*1.5);x.bezierCurveTo(s*.7,-s*1.7,s,-s*.5,0,0);x.fill()};
 if(p.f){for(let j=0;j<5;j++){petal(p.s*.8);x.rotate(1.2566)}x.fillStyle="#e8a20c";x.beginPath();x.arc(0,0,p.s*.28,0,7);x.fill()}else petal(p.s);x.restore()});
@@ -187,7 +192,7 @@ const stop=onScrollFrame(()=>{const top=el.getBoundingClientRect().top,p=ease(1-
 sc.style.transform=`scale(${1.18-.18*p})`;sc.style.filter=`brightness(${1.35-.35*p}) blur(${(1-p)*6}px)`;
 sc.style.webkitMaskImage=sc.style.maskImage=p<.99?`linear-gradient(transparent,#000 ${(1-p)*55}%)`:"none"});
 return()=>{stop();document.body.classList.remove("finale")}},[]);
-return h("section",{ref:r,className:"end"},h(Scene,{cls:"murS",src:"murugan.png",alt:"Lord Murugan"}),h(FlowerShower))}
+return h("section",{ref:r,className:"end"},h(Scene,{cls:"murS",src:"v3.jpg",alt:"Lord Murugan"}),h(FlowerShower))}
 
 ReactDOM.createRoot(document.getElementById("root")).render(h(React.Fragment,null,h(BackgroundMusicPlayer),h("main",null,h(CinematicJourney),h(PeacockInvitation),h(WeddingCountdown),h(VenueLocation),h(MakeAWish),h(MuruganClosingSlide))));
 </script></body></html>
